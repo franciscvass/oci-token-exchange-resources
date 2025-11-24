@@ -1,6 +1,9 @@
-# Token exchange grant type
+# OCI Token exchange grant type
 
 The code here is a demo on how you can use JWT-to-UPST token exchange to securely access OCI services without managing OCI native users or API keys.
+This demo as it is works for Github.
+
+
 
 It will deploy to your Tenancy the following:
 
@@ -8,6 +11,9 @@ It will deploy to your Tenancy the following:
 - A service User
 - A propagation trust
 - A group and a Policy
+
+After these are deployed you will have to update some Github Action secrets and variables in this repo and manually invoke the Action "Run Terraform with token exchange" from this repo.
+The above action will create a VCN in you Compartment.
 
 # prerequisites
 

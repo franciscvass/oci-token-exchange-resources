@@ -1,5 +1,15 @@
+variable conf_file_prof_reg {
+  description = "The profile name in your local oci config file that points to the region where the resources will be created"
+  type = string
+}
+
+variable conf_file_prof_reg_home {
+  description = "The profile name in your local oci config file that points to the home region"
+  type = string
+}
+
 variable group_name {
-  description = "group name"
+  description = "The group name assigned to the service user"
   type = string
 }
 
@@ -13,7 +23,7 @@ variable compartment_ocid {
   type = string
 }
 variable "app_active" {
-  description = "(Optional) (Updatable) If true, this App is able to participate in runtime services, such as automatic-login, OAuth, and SAML. If false, all runtime services are disabled for this App, and only administrative operations can be performed."
+  description = "If true, this App is able to participate in runtime services, such as automatic-login, OAuth, and SAML. If false, all runtime services are disabled for this App, and only administrative operations can be performed."
   type        = bool
   default     = true
 }
@@ -33,7 +43,11 @@ variable "allow_access_control" {
 variable "allowed_grants" {
   description = "(Optional) (Updatable) List of grant-types that this App is allowed to use when it acts as an OAuthClient."
   type        = list(string)
-  default     = []
+  default     = [
+    "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    "client_credentials",
+    "refresh_token",
+  ]
 }
 
 variable "allowed_operations" {
@@ -164,7 +178,7 @@ variable "urnietfparamsscimschemasoracleidcsextension_oci_tags" {
 #### User
 
 variable actor {
-  description = "the github repo owner"
+  description = "The github repo owner.This actor will be impersonated and authenticated by OCI"
   type = string
 }
 

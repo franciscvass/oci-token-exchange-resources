@@ -86,7 +86,7 @@ resource "oci_identity_domains_user" "this" {
   active        = var.user_active
   display_name  = var.user_display_name
   user_name     = var.user_name
-  schemas = var.user_schemas
+  schemas       = var.user_schemas
   urnietfparamsscimschemasoracleidcsextensionuser_user {
     service_user = true
   }
@@ -135,10 +135,10 @@ resource oci_identity_domains_group this {
       key   = "token_exchange_group"
       value = "YES"
     }
-    freeform_tags {
-      key   = "ocilz-terraform-module"
-      value = "iam-groups/0.3.0"
-    }
+    #freeform_tags {
+    #  key   = "ocilz-terraform-module"
+    #  value = "iam-groups/0.3.0"
+    #}
   }
   urnietfparamsscimschemasoracleidcsextensiondynamic_group {
     membership_type = "static"
