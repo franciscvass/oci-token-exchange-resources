@@ -7,19 +7,16 @@ This demo as it is works for Github.
 
 It will deploy to your Tenancy the following:
 
-- An App
-- A service User
-- A propagation trust
-- A group and a Policy
+- An Intregrated App
+- A Service User
+- A Propagation trust
+- A Group and a Policy
 
-After these are deployed you will have to update some Github Action secrets and variables in this repo and manually invoke the Action "Run Terraform with token exchange" from this repo.
-The above action will create a VCN in you Compartment.
 
 # prerequisites
 
-- A bucket in the compartment in the region where you will run the demo.
-- The account used to deploy the above resource should be part of Administrator as it will deploy resources in root compartment
-- Deploy the demo in Default Domain
+- The account used to deploy the above resource should be part of Administrator as it will deploy resources in root compartment (the Group and Policy)
+- Deploy the demo in Default Domain. Otherwise you have to change the Policy statement to include the Domain name
 
 
 # how to deploy the demo
@@ -29,6 +26,6 @@ The above action will create a VCN in you Compartment.
 
 # known issue
 
-- before terraform destroy set the App to Inactive
+- before you run terraform destroy you must set the App to Inactive.
 
 
