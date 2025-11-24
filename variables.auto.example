@@ -1,0 +1,22 @@
+conf_file_prof_reg      = "DEFAULT"
+conf_file_prof_reg_home = "HOME_REGION_PROFILE"
+
+####
+tenancy_ocid      = "ocid1.tenancy....."
+compartment_ocid  = "ocid1.compartment....."
+display_name      = "TokenExDemoApp"
+idcs_endpoint     = "https://idcs-....."
+actor             = "github_repo_owner_here"
+
+#### user
+
+user_name           = "TokenExDemoUsr"
+user_display_name   = "TokenExDemoUsr"
+
+#### prop trust
+
+proptrust_name      = "TokenExDemoPropTrust"
+
+## group
+
+group_name = "TokenExDemoGrp"
