@@ -28,4 +28,5 @@ It will deploy to your Tenancy the following:
 
 - before you run terraform destroy you must set the App to Inactive.
 
-
+- github with action
+https://github.com/franciscvass/oci_token_exchange/tree/main

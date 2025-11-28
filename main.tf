@@ -47,36 +47,6 @@ resource "oci_identity_domains_app" "this" {
   trust_scope               = var.trust_scope
 
 }
-/*
-resource oci_identity_domains_grant grantidcsadmin {
-  
-  app {
-    value = "IDCSAppId"
-  }
-  #app_entitlement_collection = <<Optional value not found in discovery>>
-  #attribute_sets = <<Optional value not found in discovery>>
-  #attributes = <<Optional value not found in discovery>>
-  #authorization = <<Optional value not found in discovery>>
-  entitlement {
-    attribute_name  = "appRoles"
-    attribute_value = "fb9dd36a22d7453abb666c0e36e124db"
-  }
-  grant_mechanism = "ADMINISTRATOR_TO_APP"
-  #granted_attribute_values_json = <<Optional value not found in discovery>>
-  grantee {
-    type  = "App"
-    #value = "9f715cceacba41548046cf14f0aade2e"
-    value = oci_identity_domains_app.this.id
-  }
-  idcs_endpoint = "https://idcs-2b14051046724572b65240c1b2666907.identity.oraclecloud.com:443"
-  #ocid          = "ocid1.domaingrant.oc1.iad.amaaaaaasbmnnnqadhugjvo5ptbbqlys43kl7b5bprx53hdb7vjg3sjhbrxa"
-  #resource_type_schema_version = <<Optional value not found in discovery>>
-  schemas = [
-    "urn:ietf:params:scim:schemas:oracle:idcs:Grant",
-  ]
-}
-*/
-
 
 ### service user
 
