@@ -32,9 +32,10 @@ terraform plan
 terraform apply
 ```
 
-# variables descriptions
+## variables descriptions
 
 **conf_file_prof_reg**
+
 This the profile name in your OCI CLI config that point to the region where you will deploy the resources 
 
 **conf_file_prof_reg_home**
@@ -57,7 +58,7 @@ proptrust_name      	= "fvassTokenExDemoPropTrust"
 group_name 				= "TokenExDemoGrp"
 
 
-# known issue
+## known issue
 
 - before you run terraform destroy you must set the App to Inactive.
 
