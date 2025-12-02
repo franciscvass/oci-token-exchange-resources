@@ -15,6 +15,7 @@ It will deploy to your Tenancy the following:
 - The account used to deploy the above resources should be part of Administrator as it will deploy resources in root compartment (the Group and Policy)
 - Deploy the demo in Default Domain. Otherwise you have to change the Policy statement to include the Domain name
 - The OCI CLI config file to exists on the machine from where you run the **apply**
+- This was tested with _Terraform v1.13.4_ and provider _7.24.0_
 
 ## how to deploy the demo
 
@@ -57,7 +58,8 @@ The name of Integrated Application you will deploy
 
 **idcs_endpoint**
 
-The API endpoint of your Domain
+The API endpoint of your Domain.
+Go to Identity and security/Domains. Choose Default Domain and Domain URL will give you the API endpoint
 
 **actor**
 
