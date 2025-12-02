@@ -39,23 +39,47 @@ terraform apply
 This the profile name in your OCI CLI config that point to the region where you will deploy the resources 
 
 **conf_file_prof_reg_home**
+
 This the profile name in your OCI CLI config that point to the home region of your tenancy
 
 **tenancy_ocid**
 
+The ocid of your tenancy
+
 **compartment_ocid**
 
+The ocid of the compartment where the Service User will have the privileges to manage VCN resources.
+Please mind this is a demo that evetually will use Github Action to create a VCN. 
+
 **display_name**
+
 The name of Integrated Application you will deploy
 
 **idcs_endpoint**
+
 The API endpoint of your Domain
 
-actor             		= "franciscvass"
-user_name           	= "TokenExDemoUsr"
-user_display_name   	= "TokenExDemoUsr"
-proptrust_name      	= "fvassTokenExDemoPropTrust"
-group_name 				= "TokenExDemoGrp"
+**actor**
+
+This is the owner of the gitrepo from where you will run the Github Action.
+
+**user_name**
+
+The Service User name
+
+**user_display_name**
+
+The Service User display name
+
+**proptrust_name**
+
+A Propagation Trust will be created which will map your Github repo owner with Service User.
+This is the name of that Propagation Trust
+
+**group_name** 
+
+A Group will be created and SErvice User will be attached to it.
+This is the name of that group 				
 
 
 ## known issue
