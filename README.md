@@ -3,12 +3,14 @@
 The code here is a demo on how you can use JWT-to-UPST token exchange to securely access OCI services without managing OCI native users or API keys.
 This demo as it is works for Github.
 
-It will deploy to your Tenancy the following:
+It will deploy into your Tenancy the following:
 
 - An Intregrated App
 - A Service User
 - A Propagation trust
-- A Group and a Policy
+- A Group and a Policy that grants ONLY the rights to create a VCN
+
+These above are the OCI resources that eventually will be used to exchange JWT to UPST token.
 
 ## prerequisites
 
@@ -32,6 +34,9 @@ terraform init
 terraform plan
 terraform apply
 ```
+## Output
+
+- the output values will be used in the Github repo that will demonstrate the token exchange 
 
 ## variables descriptions
 
@@ -54,12 +59,13 @@ Please mind this is a demo that evetually will use Github Action to create a VCN
 
 **display_name**
 
-The name of Integrated Application you will deploy
+The name of the Integrated Application you will deploy
 
 **idcs_endpoint**
 
 The API endpoint of your Domain.
-Go to Identity and security/Domains. Choose Default Domain and Domain URL will give you the API endpoint
+Go to Identity and security/Domains. 
+Choose Default Domain and Domain URL will give you the API endpoint
 
 **actor**
 
@@ -87,6 +93,3 @@ This is the name of that group
 ## known issue
 
 - before you run terraform destroy you must set the App to Inactive.
-
-- github with action
-https://github.com/franciscvass/oci_token_exchange/tree/main
