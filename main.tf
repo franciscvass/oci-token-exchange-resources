@@ -92,8 +92,6 @@ resource "oci_identity_domains_identity_propagation_trust" "this" {
 resource oci_identity_domains_group this {
   provider = oci.home
   display_name = var.group_name
-  #force_delete = <<Optional value not found in discovery>>
-  #idcs_endpoint = "https://idcs-2b14051046724572b65240c1b2666907.identity.oraclecloud.com:443"
   idcs_endpoint = var.idcs_endpoint
   schemas = [
     "urn:ietf:params:scim:schemas:core:2.0:Group",
@@ -105,10 +103,6 @@ resource oci_identity_domains_group this {
       key   = "token_exchange_group"
       value = "YES"
     }
-    #freeform_tags {
-    #  key   = "ocilz-terraform-module"
-    #  value = "iam-groups/0.3.0"
-    #}
   }
   urnietfparamsscimschemasoracleidcsextensiondynamic_group {
     membership_type = "static"
