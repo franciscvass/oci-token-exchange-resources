@@ -2,8 +2,6 @@
 
 The code here will create the required OCI resoures to be able to use OCI token exchange documented [here](https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/json_web_token_exchange.htm#jwt_token_exchange)
 
-Then to actually see how a Github Action can make use of token exchange auth have a look at this [repo](https://orahub.oci.oraclecorp.com/amersc-cms-dev/demo_github_tokenexchange)
-
 It will deploy to your Tenancy the following:
 
 - An Intregrated App
