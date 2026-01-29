@@ -1,23 +1,47 @@
 # OCI Token exchange grant type
 
-The code here is a demo on how you can use JWT-to-UPST token exchange to securely access OCI services without managing OCI native users or API keys.
-This demo as it is works for Github.
+The code here will create the required OCI resoures to be able to use OCI token exchange documented [here](https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/json_web_token_exchange.htm#jwt_token_exchange)
 
-It will deploy into your Tenancy the following:
+Then to actually see how a Github Action can make use of token exchange auth have a look at this [repo](https://orahub.oci.oraclecorp.com/amersc-cms-dev/demo_github_tokenexchange)
+
+It will deploy to your Tenancy the following:
 
 - An Intregrated App
 - A Service User
 - A Propagation trust
-- A Group and a Policy that grants ONLY the rights to create a VCN
+- A Group and a Policy
 
-These above are the OCI resources that eventually will be used to exchange JWT to UPST token.
+At the end it will output the required details to be used in a Github Action where auth it's using the token exchange
 
 ## prerequisites
 
 - The account used to deploy the above resources should be part of Administrator as it will deploy resources in root compartment (the Group and Policy)
 - Deploy the demo in Default Domain. Otherwise you have to change the Policy statement to include the Domain name
-- The OCI CLI config file to exists on the machine from where you run the **apply**
+- The OCI CLI config file must exists on the machine from where you run the **apply**
 - This was tested with _Terraform v1.13.4_ and provider _7.24.0_
+
+## How it works
+
+Esentially the resource **oci_identity_domains_identity_propagation_trust** is responsable to create
+the trust between Github and OCI.
+In this code we impersonate the Github repo owner (actor) with an OCI service user.
+
+```
+impersonation_service_users {
+        rule = "actor eq ${var.actor}"
+        value = oci_identity_domains_user.this.id 
+  }
+ ```
+
+for this particular example a service user is created and it's granted ONLY with privs to manage VCN in a compartment.
+
+```
+statements     = [
+    "Allow group ${var.group_name} to manage virtual-network-family in compartment id ${var.compartment_ocid}",
+    "Allow group ${var.group_name} to manage object-family in compartment id ${var.compartment_ocid}",
+ ]
+```
+
 
 ## how to deploy the demo
 
@@ -34,9 +58,6 @@ terraform init
 terraform plan
 terraform apply
 ```
-## Output
-
-- the output values will be used in the Github repo that will demonstrate the token exchange 
 
 ## variables descriptions
 
@@ -59,17 +80,17 @@ Please mind this is a demo that evetually will use Github Action to create a VCN
 
 **display_name**
 
-The name of the Integrated Application you will deploy
+The name of Integrated Application you will deploy
 
 **idcs_endpoint**
 
 The API endpoint of your Domain.
-Go to Identity and security/Domains. 
-Choose Default Domain and Domain URL will give you the API endpoint
+Go to Identity and security/Domains. Choose Default Domain and Domain URL will give you the API endpoint
 
 **actor**
 
 This is the owner of the gitrepo from where you will run the Github Action.
+This actor (the owner of the Github repo) will be impersonate as an OCI service user.
 
 **user_name**
 
@@ -93,3 +114,4 @@ This is the name of that group
 ## known issue
 
 - before you run terraform destroy you must set the App to Inactive.
+- the details of OCI propagation trust misses info about impersonation rules. You can see these however in state file or if you output the reource after creation in terraform
