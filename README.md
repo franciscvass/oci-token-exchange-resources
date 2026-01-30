@@ -9,7 +9,9 @@ It will deploy to your Tenancy the following:
 - A Propagation trust
 - A Group and a Policy
 
-At the end it will output the required details to be used in a Github Action where auth it's using the token exchange
+At the end it will output the required details to be used in a Github Action where auth it's using the token exchange.
+
+*We'll add here the repo that will use GH action to exchange tokens with OCI...*
 
 ## prerequisites
 
