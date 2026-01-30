@@ -1,4 +1,4 @@
-# OCI Token exchange grant type
+# OCI Token exchange grant type: Exchanging a JSON Web Token for a UPST
 
 The code here will create the required OCI resoures to be able to use OCI token exchange documented [here](https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/json_web_token_exchange.htm#jwt_token_exchange)
 
