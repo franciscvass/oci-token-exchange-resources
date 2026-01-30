@@ -56,6 +56,11 @@ statements     = [
 ```
 terraform init
 terraform plan
+```
+__Review the output returned__
+If you are happy with the results then apply the configuration:
+
+```
 terraform apply
 ```
 
